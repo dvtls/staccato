@@ -1,0 +1,17 @@
+# KiCad backup files and folders
+*-backups/
+*.bak
+*.kicad_pcb-bak
+*.sch-bak
+
+# Local project settings
+*.kicad_prl
+
+# Generated outputs (Ignored to save space)
+*.pdf
+*.csv
+*.txt
+
+# KiCad temporary files
+fp-info-cache
+_autosave-*
