@@ -1,5 +1,10 @@
 build
-!.vscode/*
+.vscode/
+!.vscode/extensions.json
+!.vscode/cmake-kits.json
 
 # Mac preference files
 *.DS_Store
+
+# KiCad has its own .history file which causes issues sometimes when committing
+**/.history/
