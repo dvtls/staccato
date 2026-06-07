@@ -1,2 +1,5 @@
 build
 !.vscode/*
+
+# Mac preference files
+*.DS_Store

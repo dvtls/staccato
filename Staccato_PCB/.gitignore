@@ -7,6 +7,9 @@
 # Local project settings
 *.kicad_prl
 
+# Lock file (checks if project is open)
+*.lck
+
 # Generated outputs (Ignored to save space)
 *.pdf
 *.csv
@@ -15,3 +18,11 @@
 # KiCad temporary files
 fp-info-cache
 _autosave-*
+
+# Mac preference files
+*.DS_Store
+
+# .history is KiCad's local autosave feature.
+# You can browse and restore previous versions through KiCad's File > Local History menu.
+# To disable this feature:  Preferences > Common > Project Backup > Enable automatic backups
+.history/
