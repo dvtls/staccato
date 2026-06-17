@@ -1,0 +1,85 @@
+#pragma once
+
+#include <array>
+#include <numeric>
+#include <cstdint>
+
+struct Stats {
+    int64_t minTime {};
+    int64_t maxTime {};
+    int64_t avgTime {};
+    int64_t cycleTime {};
+};
+
+#ifdef ENABLE_TIME_MONITOR
+
+// Template so that array is compile-time, not run-time
+template <size_t N>
+class TimeMonitor {
+private:
+    std::array<int64_t, N> data {};
+    size_t count {0};
+    int64_t minTime {};
+    int64_t maxTime {};
+    absolute_time_t startTime {};
+public:
+    bool recordTime(int64_t value) {
+        // Tracking max/min
+        if (count == 0) {
+            minTime = value;
+            maxTime = value;
+            startTime = get_absolute_time();
+        }
+        else {
+            minTime = value < minTime ? value : minTime;
+            maxTime = value > maxTime ? value : maxTime;
+        }
+        // Recording value
+        if (count < N) {
+            data[count] = value;
+            count++;
+            return true;
+        }
+        // Monitor is already full (after-the-fact; there exists a value that can't be accomodated)
+        else {
+            return false;
+        }
+    }
+    // Monitor is full (can be used before-the-fact)
+    bool isReady() const { return count >= N; }
+
+    bool isEmpty() const { return count == 0; }
+
+    Stats getReport() const {
+        // Narrowing conversion
+        return {
+            minTime,
+            maxTime,
+            std::accumulate(data.begin(), data.begin() + count, int64_t{0}) / count,
+            absolute_time_diff_us(startTime, get_absolute_time()),
+        };
+    }
+
+    void clear() {
+        count = 0;
+        data = {};
+        minTime = {};
+        maxTime = {};
+    }
+};
+
+#else // ENABLE_TIME_MONITOR 
+
+// Blank declaration so that #ifdef guards aren't needed throughout code
+template <size_t N>
+class TimeMonitor {
+public:
+    bool recordTime(int64_t value) { return true; }
+    bool isReady() const { return false; }
+    bool isEmpty() const { return false; }
+
+    Stats getReport() const { return { }; }
+    void clear() { }
+};
+
+#endif // ENABLE_TIME_MONITOR

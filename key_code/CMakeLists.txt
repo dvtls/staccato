@@ -35,7 +35,13 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(staccato staccato.c )
+add_executable(staccato 
+main.cpp
+key.cpp
+mux.cpp
+core1_scanning.cpp
+piano.cpp
+)
 
 pico_set_program_name(staccato "staccato")
 pico_set_program_version(staccato "0.1")
@@ -46,7 +52,9 @@ pico_enable_stdio_usb(staccato 1)
 
 # Add the standard library to the build
 target_link_libraries(staccato
-        pico_stdlib)
+# Only if planning to run a blink diagnosis
+pico_cyw43_arch_none        
+pico_stdlib)
 
 # Add the standard include files to the build
 target_include_directories(staccato PRIVATE
@@ -55,8 +63,12 @@ target_include_directories(staccato PRIVATE
 
 # Add any user requested libraries
 target_link_libraries(staccato 
-        hardware_adc
-        )
+    hardware_spi        
+    pico_multicore
+)
+
+# Define any user defined macros
+# target_compile_definitions(staccato PRIVATE ENABLE_TIME_MONITOR)
 
 pico_add_extra_outputs(staccato)
 
