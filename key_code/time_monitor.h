@@ -9,11 +9,10 @@ struct Stats {
     int64_t maxTime {};
     int64_t avgTime {};
     int64_t cycleTime {};
+    int missedCycles {};
 };
 
 #ifdef ENABLE_TIME_MONITOR
-
-// Template so that array is compile-time, not run-time
 template <size_t N>
 class TimeMonitor {
 private:
@@ -22,6 +21,7 @@ private:
     int64_t minTime {};
     int64_t maxTime {};
     absolute_time_t startTime {};
+    int misses {};
 public:
     bool recordTime(int64_t value) {
         // Tracking max/min
@@ -45,6 +45,12 @@ public:
             return false;
         }
     }
+    
+    // Record the number of missed cycles in the scanning loop
+    void recordMisses(int newMisses) {
+        misses += newMisses;
+    }
+
     // Monitor is full (can be used before-the-fact)
     bool isReady() const { return count >= N; }
 
@@ -57,18 +63,20 @@ public:
             maxTime,
             std::accumulate(data.begin(), data.begin() + count, int64_t{0}) / count,
             absolute_time_diff_us(startTime, get_absolute_time()),
+            misses,
         };
     }
 
     void clear() {
         count = 0;
         data = {};
-        minTime = {};
-        maxTime = {};
+        minTime = 0;
+        maxTime = 0;
+        misses = 0;
     }
 };
 
-#else // ENABLE_TIME_MONITOR 
+#else // ENABLE_TIME_MONITOR not defined
 
 // Blank declaration so that #ifdef guards aren't needed throughout code
 template <size_t N>

@@ -1,3 +1,6 @@
+# PRINT STATEMENT:
+# printf("%d,%d,%d\n", point.localAdrs, point.reading, key.getLastProcessed());
+
 import serial
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
@@ -30,13 +33,16 @@ def update(frame):
     while ser.in_waiting:
         line = ser.readline().decode('utf-8').strip()
         try:
-            label, value, filter = line.split(',')
-            label = int(label)
-            value = int(value)
-            data[label].append(value)
-            lines[label].set_data(range(len(data[label])), data[label])
-        except ValueError:
-            pass # skip malformed lines
+            parts = line.split(',')
+            ch   = int(parts[0])
+            raw = int(parts[1])
+            norm = float(parts[2])
+            dist = float(parts[3])
+            vel  = float(parts[4])
+            data[ch].append(raw)
+            lines[ch].set_data(range(len(data[ch])), data[ch])
+        except (ValueError, IndexError):
+            print(f'[MALFORMED] {line}')
 
 ani = animation.FuncAnimation(fig, update, interval=50, cache_frame_data=False)
 plt.show()

@@ -1,7 +1,7 @@
 #include "piano.h"
 
-void Piano::init() {
-    initTime = get_absolute_time();
+void Piano::init() { 
+    initTime = get_absolute_time(); 
 }
 
 Piano::State Piano::getState() const { return pianoState; }
@@ -14,7 +14,7 @@ const char* Piano::stateToString(Piano::State state) {
     }
 }
 
-const Key& Piano::getKey(size_t g, size_t l) {
+Key& Piano::getKey(size_t g, size_t l) {
     return pianoKeys[g][l];
 }
 

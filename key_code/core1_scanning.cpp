@@ -20,7 +20,7 @@ void core1_entry() {
     hc4067.init();
     mcp3008.init();
     queue_init(&multicoreQueue, sizeof(Datapoint), QUEUE_LENGTH);
-    queue_init(&statsMulticoreQueue, sizeof(int64_t), QUEUE_LENGTH);
+    queue_init(&statsMulticoreQueue, sizeof(Reportpoint), QUEUE_LENGTH);
     multicore_fifo_push_blocking(CORE1_INIT_OK);
 
     while (true) {
@@ -29,22 +29,27 @@ void core1_entry() {
 }
 
 void sensorReadRoutine() {
+    int missedCycle {};
     absolute_time_t start = get_absolute_time();
     // for (int i = 0; i < PIANO_OCTAVE_COUNT; i++) {
-    for (int g = LOCAL_MUX_ADDRESS; g == LOCAL_MUX_ADDRESS; g++) {      // global mux
-        for (int l = 0; l < PIANO_OCTAVE_KEYS; l++) {                   // local mux
+    for (size_t g = LOCAL_MUX_ADDRESS; g == LOCAL_MUX_ADDRESS; g++) {      // global mux
+        for (size_t l = 0; l < PIANO_OCTAVE_KEYS; l++) {                   // local mux
             hc4067.setAddress(l);
             busy_wait_us(SETTLE_DELAY_US);  // channel switch settle time
             Datapoint sensorReading {mcp3008.readChannel(g), get_absolute_time(), g, l};
             if (!queue_try_add(&multicoreQueue, &sensorReading)) {
+                missedCycle++;
                 assert(false && "failed to add sensorReading to multicoreQueue");
             }
         }
     }
-    int64_t operationTime = absolute_time_diff_us(start, get_absolute_time());
-    if (!queue_try_add(&statsMulticoreQueue, &operationTime)) {
+    #ifdef ENABLE_TIME_MONITOR
+    int64_t operationTime { absolute_time_diff_us(start, get_absolute_time()) };
+    Reportpoint data { operationTime, missedCycle };
+    if (!queue_try_add(&statsMulticoreQueue, &data)) {
         assert(false && "failed to add operationTime to statsMulticoreQueue");
     }
+    #endif
     
     sleep_until(delayed_by_us(start, READ_DELAY_US));
 }
