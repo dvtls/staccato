@@ -15,7 +15,6 @@ _restore_backup_*/
 
 # Generated outputs (Ignored to save space)
 *.pdf
-*.csv
 *.txt
 
 # KiCad temporary files
