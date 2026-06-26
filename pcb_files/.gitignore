@@ -4,6 +4,9 @@
 *.kicad_pcb-bak
 *.sch-bak
 
+# _restore_backup_[date] files created when KiCad crashes
+_restore_backup_*/
+
 # Local project settings
 *.kicad_prl
 

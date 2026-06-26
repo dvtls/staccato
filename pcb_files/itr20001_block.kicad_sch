@@ -1468,7 +1468,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://en.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/ITR20001-T.pdf"
 			(at 124.46 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -1501,6 +1501,17 @@
 				)
 			)
 		)
+		(property "Source" "JLC"
+			(at 124.46 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "4"
 			(uuid "73db0085-e2d5-428c-b793-982ffae38ac4")
 		)
@@ -1518,50 +1529,86 @@
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/0da04f85-d2e6-4c8d-9ec6-78fddc4c33df"
 					(reference "U1101")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/38822186-e411-4fff-ad5f-f54bf398ac11"
 					(reference "U801")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/6921d7b0-0b03-4582-a29f-c95372543d06"
 					(reference "U401")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/72ef64a2-dc50-4a6f-9e41-1379f6529aa6"
 					(reference "U601")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/777d8e5f-e1d0-4d1c-8370-cb25712bbb60"
 					(reference "U501")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/7899d76e-6215-46e6-9d43-1e9b2c9bd063"
 					(reference "U301")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/89c9963f-af72-46fb-9f4e-3569a69ff7c4"
 					(reference "U201")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/ad067b7f-19ac-48cc-ba2c-ed243d0fa4c6"
 					(reference "U101")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/cea60764-2462-4755-af78-863806ea644c"
 					(reference "U701")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/d7085460-b060-41b5-890d-d9a0d06b95b6"
 					(reference "U1001")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/f91706a0-dc5a-45c7-a5e9-c684bf62f710"
 					(reference "U1201")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/fef140d6-1fd1-4055-8940-3af013ec9ff6"
 					(reference "U901")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 			)
 		)
@@ -1778,6 +1825,17 @@
 				)
 			)
 		)
+		(property "Source" "JLC"
+			(at 114.3 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6a95805f-416a-43a3-b355-26aadffe5a0b")
 		)
@@ -1789,50 +1847,86 @@
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/0da04f85-d2e6-4c8d-9ec6-78fddc4c33df"
 					(reference "C1101")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/38822186-e411-4fff-ad5f-f54bf398ac11"
 					(reference "C801")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/6921d7b0-0b03-4582-a29f-c95372543d06"
 					(reference "C401")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/72ef64a2-dc50-4a6f-9e41-1379f6529aa6"
 					(reference "C601")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/777d8e5f-e1d0-4d1c-8370-cb25712bbb60"
 					(reference "C501")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/7899d76e-6215-46e6-9d43-1e9b2c9bd063"
 					(reference "C301")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/89c9963f-af72-46fb-9f4e-3569a69ff7c4"
 					(reference "C201")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/ad067b7f-19ac-48cc-ba2c-ed243d0fa4c6"
 					(reference "C101")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/cea60764-2462-4755-af78-863806ea644c"
 					(reference "C701")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/d7085460-b060-41b5-890d-d9a0d06b95b6"
 					(reference "C1001")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/f91706a0-dc5a-45c7-a5e9-c684bf62f710"
 					(reference "C1201")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/fef140d6-1fd1-4055-8940-3af013ec9ff6"
 					(reference "C901")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 			)
 		)
@@ -1925,6 +2019,17 @@
 				)
 			)
 		)
+		(property "Source" "JLC"
+			(at 128.27 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "60037b35-c5d6-4776-bdf3-84d0922ce2ab")
 		)
@@ -1936,50 +2041,86 @@
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/0da04f85-d2e6-4c8d-9ec6-78fddc4c33df"
 					(reference "R1102")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/38822186-e411-4fff-ad5f-f54bf398ac11"
 					(reference "R802")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/6921d7b0-0b03-4582-a29f-c95372543d06"
 					(reference "R402")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/72ef64a2-dc50-4a6f-9e41-1379f6529aa6"
 					(reference "R602")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/777d8e5f-e1d0-4d1c-8370-cb25712bbb60"
 					(reference "R502")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/7899d76e-6215-46e6-9d43-1e9b2c9bd063"
 					(reference "R302")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/89c9963f-af72-46fb-9f4e-3569a69ff7c4"
 					(reference "R202")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/ad067b7f-19ac-48cc-ba2c-ed243d0fa4c6"
 					(reference "R102")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/cea60764-2462-4755-af78-863806ea644c"
 					(reference "R702")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/d7085460-b060-41b5-890d-d9a0d06b95b6"
 					(reference "R1002")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/f91706a0-dc5a-45c7-a5e9-c684bf62f710"
 					(reference "R1202")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/fef140d6-1fd1-4055-8940-3af013ec9ff6"
 					(reference "R902")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 			)
 		)
@@ -2114,10 +2255,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(in_pos_files no)
+		(dnp yes)
 		(uuid "4f934656-97ac-4da9-bc38-4ae3785ec690")
 		(property "Reference" "R101"
 			(at 114.3 95.25 0)
@@ -2130,7 +2271,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "15k"
+		(property "Value" "100k"
 			(at 114.3 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2185,7 +2326,18 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C17475"
+		(property "LCSC Part" "C149504"
+			(at 121.92 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "JLC"
 			(at 121.92 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -2207,50 +2359,122 @@
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/0da04f85-d2e6-4c8d-9ec6-78fddc4c33df"
 					(reference "R1101")
 					(unit 1)
+					(variant
+						(name "Cost")
+						(dnp no)
+						(in_bom yes)
+						(in_pos_files yes)
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/38822186-e411-4fff-ad5f-f54bf398ac11"
 					(reference "R801")
 					(unit 1)
+					(variant
+						(name "Cost")
+						(dnp no)
+						(in_bom yes)
+						(in_pos_files yes)
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/6921d7b0-0b03-4582-a29f-c95372543d06"
 					(reference "R401")
 					(unit 1)
+					(variant
+						(name "Cost")
+						(dnp no)
+						(in_bom yes)
+						(in_pos_files yes)
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/72ef64a2-dc50-4a6f-9e41-1379f6529aa6"
 					(reference "R601")
 					(unit 1)
+					(variant
+						(name "Cost")
+						(dnp no)
+						(in_bom yes)
+						(in_pos_files yes)
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/777d8e5f-e1d0-4d1c-8370-cb25712bbb60"
 					(reference "R501")
 					(unit 1)
+					(variant
+						(name "Cost")
+						(dnp no)
+						(in_bom yes)
+						(in_pos_files yes)
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/7899d76e-6215-46e6-9d43-1e9b2c9bd063"
 					(reference "R301")
 					(unit 1)
+					(variant
+						(name "Cost")
+						(dnp no)
+						(in_bom yes)
+						(in_pos_files yes)
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/89c9963f-af72-46fb-9f4e-3569a69ff7c4"
 					(reference "R201")
 					(unit 1)
+					(variant
+						(name "Cost")
+						(dnp no)
+						(in_bom yes)
+						(in_pos_files yes)
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/ad067b7f-19ac-48cc-ba2c-ed243d0fa4c6"
 					(reference "R101")
 					(unit 1)
+					(variant
+						(name "Cost")
+						(dnp no)
+						(in_bom yes)
+						(in_pos_files yes)
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/cea60764-2462-4755-af78-863806ea644c"
 					(reference "R701")
 					(unit 1)
+					(variant
+						(name "Cost")
+						(dnp no)
+						(in_bom yes)
+						(in_pos_files yes)
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/d7085460-b060-41b5-890d-d9a0d06b95b6"
 					(reference "R1001")
 					(unit 1)
+					(variant
+						(name "Cost")
+						(dnp no)
+						(in_bom yes)
+						(in_pos_files yes)
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/f91706a0-dc5a-45c7-a5e9-c684bf62f710"
 					(reference "R1201")
 					(unit 1)
+					(variant
+						(name "Cost")
+						(dnp no)
+						(in_bom yes)
+						(in_pos_files yes)
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/fef140d6-1fd1-4055-8940-3af013ec9ff6"
 					(reference "R901")
 					(unit 1)
+					(variant
+						(name "Cost")
+						(dnp no)
+						(in_bom yes)
+						(in_pos_files yes)
+					)
 				)
 			)
 		)
@@ -2324,6 +2548,17 @@
 				)
 			)
 		)
+		(property "Source" ""
+			(at 118.11 101.6 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "32a6748c-4eb6-4254-935d-7a8590164301")
 		)
@@ -2332,50 +2567,86 @@
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/0da04f85-d2e6-4c8d-9ec6-78fddc4c33df"
 					(reference "TP1101")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/38822186-e411-4fff-ad5f-f54bf398ac11"
 					(reference "TP801")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/6921d7b0-0b03-4582-a29f-c95372543d06"
 					(reference "TP401")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/72ef64a2-dc50-4a6f-9e41-1379f6529aa6"
 					(reference "TP601")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/777d8e5f-e1d0-4d1c-8370-cb25712bbb60"
 					(reference "TP501")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/7899d76e-6215-46e6-9d43-1e9b2c9bd063"
 					(reference "TP301")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/89c9963f-af72-46fb-9f4e-3569a69ff7c4"
 					(reference "TP201")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/ad067b7f-19ac-48cc-ba2c-ed243d0fa4c6"
 					(reference "TP101")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/cea60764-2462-4755-af78-863806ea644c"
 					(reference "TP701")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/d7085460-b060-41b5-890d-d9a0d06b95b6"
 					(reference "TP1001")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/f91706a0-dc5a-45c7-a5e9-c684bf62f710"
 					(reference "TP1201")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 				(path "/8dd3884c-d6d2-451f-8bca-fcaf868f6d39/fef140d6-1fd1-4055-8940-3af013ec9ff6"
 					(reference "TP901")
 					(unit 1)
+					(variant
+						(name "Cost")
+					)
 				)
 			)
 		)
