@@ -1,7 +1,12 @@
 #pragma once
 
-#include <concepts>
 #include <utility>
+#include <cstddef>
+#include <cassert>
+#include <algorithm>
+
+#include "bsp/board_api.h"
+#include "tusb.h"
 
 /*
 2D ARRAY TEMPLATE CLASS
@@ -11,14 +16,43 @@ class Array2D {
 private:
     std::array<std::array<T, Col>, Row> data {};
 public:
+    constexpr Array2D() = default;
+
+    constexpr explicit Array2D(const T& value) { // single-value initialization
+        for (auto& row : data) { row.fill(value); }
+    }
+    
+    constexpr Array2D(const T (&arr)[Row][Col]) { // NOT an array of references
+        for (size_t r = 0; r < Row; r++) {
+            for (size_t c = 0; c < Col; c++) {
+                data[r][c] = arr[r][c];
+            }
+        }
+    }
+
     // Overloaded operator chains, allowing typical [row][column] access
-    std::array<T, Col>& operator[](size_t index) { 
+    constexpr std::array<T, Col>& operator[](size_t index) { 
         // Force call of const overload, then remove the const 
         return const_cast<std::array<T, Col>&>(std::as_const(*this)[index]);
     }
-    const std::array<T, Col>& operator[](size_t index) const {
+    constexpr const std::array<T, Col>& operator[](size_t index) const {
         return data[index];
     }
+
+    bool contains(T searchValue) const {
+        for (size_t r = 0; r < Row; r++) {
+            const auto& arr = data[r];
+            auto it = std::find(arr.begin(), arr.end(), searchValue);
+            if (it != arr.end()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    constexpr size_t rows() const { return Row; } 
+
+    constexpr size_t cols() const { return Col; }
 };
 
 /*
@@ -68,4 +102,18 @@ inline float clamp(float value, float min, float max) {
     if (result < min) { result = min; }
     if (result > max) { result = max; }
     return result;
+}
+
+/*
+TUSB FUNCTIONS
+*/
+inline void tud_cdc_print(char buf[], uint32_t len) {
+    uint32_t written = 0;
+    while (written < len) {
+        written += tud_cdc_write(buf + written, len - written);
+        if (tud_cdc_write_available() == 0) { // if buffer is full, free up space (immediate non-blocking)
+            tud_cdc_write_flush();
+        }
+    }
+    tud_cdc_write_flush();
 }

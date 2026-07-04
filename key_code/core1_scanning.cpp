@@ -4,6 +4,9 @@
 #include "constants.h"
 #include "pico/multicore.h"
 
+#include "bsp/board_api.h"
+#include "tusb.h"
+
 #include <cassert>
 
 queue_t multicoreQueue; // multicore FIFO buffer
@@ -31,11 +34,11 @@ void core1_entry() {
 void sensorReadRoutine() {
     int missedCycle {};
     absolute_time_t start = get_absolute_time();
-    // for (int i = 0; i < PIANO_OCTAVE_COUNT; i++) {
-    for (size_t g = LOCAL_MUX_ADDRESS; g == LOCAL_MUX_ADDRESS; g++) {      // global mux
-        for (size_t l = 0; l < PIANO_OCTAVE_KEYS; l++) {                   // local mux
+    for (size_t g = 0; g < PIANO_OCTAVE_COUNT; g++) {
+        for (size_t l = 0; l < PIANO_OCTAVE_KEYS; l++) {
+            tud_task();
             hc4067.setAddress(l);
-            busy_wait_us(SETTLE_DELAY_US);  // channel switch settle time
+            // busy_wait_us(SETTLE_DELAY_US);  // channel switch settle time
             Datapoint sensorReading {mcp3008.readChannel(g), get_absolute_time(), g, l};
             if (!queue_try_add(&multicoreQueue, &sensorReading)) {
                 missedCycle++;
@@ -43,7 +46,7 @@ void sensorReadRoutine() {
             }
         }
     }
-    #ifdef ENABLE_TIME_MONITOR
+    #ifdef SCAN_TIME_MONITOR
     int64_t operationTime { absolute_time_diff_us(start, get_absolute_time()) };
     Reportpoint data { operationTime, missedCycle };
     if (!queue_try_add(&statsMulticoreQueue, &data)) {

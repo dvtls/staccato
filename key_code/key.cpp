@@ -1,10 +1,7 @@
 #include "key.h"
 #include "constants.h"
 
-#include <numeric>
 #include <algorithm>
-#include <cmath>
-#include "pico/util/queue.h"
 
 /*
 CONSTRUCTORS
@@ -18,13 +15,19 @@ Key::Key(size_t g, size_t l) : address{g, l} {
 /*
 GETTERS
 */
-int Key::getLastRaw() const { return lastRaw; }
+float Key::getLastRaw() const { return lastRaw; }
 
-int Key::getLastProcessed() const {return lastProcessed; }
+float Key::getLastProcessed() const {return lastProcessed; }
 
 float Key::getLastDistance() const { return lastDistance; }
 
 float Key::getLastVelocity() const { return lastVelocity; }
+
+uint8_t Key::getLastVelocityAsMIDI() const {
+    int result = getLastVelocity() * VEL_NORM_CONST;
+    assert(result >= 0 && result <= 127 && "Velocity in getVelocityAsMidi() is out of bounds");
+    return static_cast<uint8_t>(clamp(result, 0.0, 127.0));
+}
     
 absolute_time_t Key::getlastRecordTime() const { return lastRecordTime; }
 
@@ -51,12 +54,13 @@ WRITING DATA
 void Key::writeBaseline(int baseline) { normBaseline = baseline; }
 
 void Key::update(int value, absolute_time_t time) {
-    int normalized = applyBaselineNorm(value);
+    float normalized = applyHardwareNorm(applyBaselineNorm(value));
     lastRaw = normalized;
-    lastProcessed = applyEMAFilter(normalized, lastProcessedEMA, NORM_FLOOR, NORM_CEILING);
-    float distance = applyRatioNorm(toDistance((lastProcessed)));
+    lastProcessed = std::clamp(applyEMAFilter(normalized, lastProcessedEMA, EMA_ALPHA_RAW), 
+        NORM_FLOOR, NORM_CEILING);
+    float distance = applyDistanceRatio(toDistance((lastProcessed)));
     lastVelocity = toVelocity(distance, time);
-    lastVelocity = applyEMAFilter(lastVelocity, lastVelocityEMA, -500, 500);
+    lastVelocity = applyEMAFilter(lastVelocity, lastVelocityEMA, EMA_ALPHA_VEL);
     
     // Should be updated after velocity calculated since last values needed
     lastDistance = distance;
@@ -66,21 +70,25 @@ void Key::update(int value, absolute_time_t time) {
 /*
 PROCESSING UTILITIES
 */
-float Key::applyBaselineNorm(float raw) const { return std::clamp(raw - normBaseline + NORM_FLOOR, 
-    static_cast<float>(NORM_FLOOR), 
-    static_cast<float>(NORM_CEILING)); }
+float Key::applyBaselineNorm(float raw) const { return std::clamp(raw - normBaseline + NORM_FLOOR, NORM_FLOOR, NORM_CEILING); }
 
-float Key::applyRatioNorm(float raw) const {
+float Key::applyHardwareNorm(float raw) const {
+    assert(initialized_); // prevent usage of wrong local address
+    float diff = raw - NORM_FLOOR;
+    return std::clamp(NORM_FLOOR + diff * TUNING_CONSTANTS[address[0]][address[1]], NORM_FLOOR, NORM_CEILING);
+}
+
+float Key::applyDistanceRatio(float raw) const {
     assert(initialized_); // prevent usage of wrong local address
     bool isNotBlackKey = std::find(BLACK_KEY_INDEXES.begin(), BLACK_KEY_INDEXES.end(), address[1]) == BLACK_KEY_INDEXES.end();
-    // For black key hammers have the same default position but actually change distance ~twice as fast due to positioning
+    // Black key hammers have the same default position but actually change distance ~twice as fast due to positioning
     float result = isNotBlackKey ? raw : BASE_DISTANCE + (raw - BASE_DISTANCE) / BLACK_KEY_SCALE; 
     return result;
 }
 
-float Key::applyEMAFilter(float raw, float& lastEMA, float lowerClamp, float upperClamp) {
-    float result = std::clamp(EMA_ALPHA * raw + (1 - EMA_ALPHA) * lastEMA, lowerClamp, upperClamp);
-    lastEMA = result;
+float Key::applyEMAFilter(float raw, float& lastEMA, float alpha) {
+    float result = alpha * raw + (1 - alpha) * lastEMA;
+    lastEMA = result; // update the appropriate global variable for tracking between function calls
     return result;
 }
 
@@ -96,16 +104,14 @@ float Key::toVelocity(float newDistance, absolute_time_t newTime) {
 bool Key::processState() {
     switch (keyState) {
         case pressState::NOT_PRESSED:
-            if (lastDistance > KEYPRESS_THRESHOLD 
-            && absolute_time_diff_us(lastStateTime, get_absolute_time()) > KEYPRESS_DEBOUNCE_US) {
+            if (lastDistance > KEYPRESS_ON_THRESHOLD) {
                 keyState = pressState::PRESSED;
                 lastStateTime = get_absolute_time();
                 return true;
             }
             return false;
         case pressState::PRESSED:
-            if (lastDistance < KEYPRESS_THRESHOLD
-            && absolute_time_diff_us(lastStateTime, get_absolute_time()) > KEYPRESS_DEBOUNCE_US) {
+            if (lastDistance < KEYPRESS_OFF_THRESHOLD) {
                 keyState = pressState::NOT_PRESSED;
                 lastStateTime = get_absolute_time();
                 return true;

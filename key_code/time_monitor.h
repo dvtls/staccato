@@ -8,11 +8,11 @@ struct Stats {
     int64_t minTime {};
     int64_t maxTime {};
     int64_t avgTime {};
-    int64_t cycleTime {};
+    int64_t cycleTime {}; // number of time to cycle through all read cycles as stored in N during initialization
     int missedCycles {};
 };
 
-#ifdef ENABLE_TIME_MONITOR
+#ifdef SCAN_TIME_MONITOR
 template <size_t N>
 class TimeMonitor {
 private:
@@ -76,7 +76,7 @@ public:
     }
 };
 
-#else // ENABLE_TIME_MONITOR not defined
+#else // SCAN_TIME_MONITOR not defined
 
 // Blank declaration so that #ifdef guards aren't needed throughout code
 template <size_t N>
@@ -90,4 +90,4 @@ public:
     void clear() { }
 };
 
-#endif // ENABLE_TIME_MONITOR
+#endif // SCAN_TIME_MONITOR

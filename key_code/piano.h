@@ -4,23 +4,18 @@
 #include <cstddef>
 #include "key.h"
 #include "utilities.h"
-
-inline constexpr int PIANO_OCTAVE_KEYS {12};
-inline constexpr int PIANO_OCTAVE_COUNT {7};
-inline constexpr int CALIBRATION_DURATION_MS {1000};
-
-// Manually-configured scaled tuning constants for normalization, accounting for sensor/hardware differences
-// Currently by standard: E4
-constexpr Array2D<float, 7, 12> TUNING_CONSTANTS {};
+#include "constants.h"
 
 class Piano {
 private:
     enum class State {
-        CALIBRATION,
+        AMBIENT_CALIBRATION,
+        HARDWARE_CALIBRATION,
         OPERATION, 
+        OFF,
     };
     Array2D<Key, 7, 12> pianoKeys; // without 3 extraneous keys at edges, piano has 7 octaves of 12 keys
-    State pianoState { State::CALIBRATION };
+    State pianoState {State::AMBIENT_CALIBRATION};
     absolute_time_t initTime {};
 public:
     Piano() {

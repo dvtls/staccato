@@ -8,7 +8,7 @@ inline constexpr std::uint32_t CORE1_FLAG {0xDEAD};
 inline constexpr std::uint32_t CORE1_INIT_OK {0xBEEF};
 extern queue_t multicoreQueue;
 extern queue_t statsMulticoreQueue;
-constexpr int QUEUE_LENGTH {64};    // number of spaces in multicore FIFO buffer for scanning data
+constexpr int QUEUE_LENGTH {32};    // number of spaces in multicore FIFO buffer for scanning data
 constexpr int READ_FREQUENCY {1000};
 constexpr float READ_DELAY_US {1000 * 1000 / READ_FREQUENCY};
 constexpr float SETTLE_DELAY_US {1};
@@ -22,7 +22,7 @@ struct Datapoint {
 };
 
 struct Reportpoint {
-    absolute_time_t operationTime;
+    int64_t operationTime;
     int missedCycles;
 };
 

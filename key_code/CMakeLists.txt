@@ -54,9 +54,7 @@ pico_enable_stdio_uart(staccato 0)
 pico_enable_stdio_usb(staccato 0)
 
 # Add the standard library to the build
-target_link_libraries(staccato
-# Only if planning to run a blink diagnosis
-pico_cyw43_arch_none        
+target_link_libraries(staccato      
 pico_stdlib)
 
 # Add the standard include files to the build
@@ -70,13 +68,20 @@ target_link_libraries(staccato
     pico_multicore
     tinyusb_device
     tinyusb_board
+    # Only if planning to run a blink diagnosis
+    # pico_cyw43_arch_none  
 )
 
 # Define any user defined macros
-# When defined, turns on time and missed cycle monitoring utilities that report via Serial
-# target_compile_definitions(staccato PRIVATE ENABLE_TIME_MONITOR)
+# When defined, turns on time and missed cycle monitoring utilities for sensor scan time (all 85 keys)
+# target_compile_definitions(staccato PRIVATE SCAN_TIME_MONITOR)
+# When defined, turns on time monitoring utilities for sensor process time (one key at a time)
+# target_compile_definitions(staccato PRIVATE PROCESS_TIME_MONITOR)
 # When defined, enables printf serial reporting (high chance of frequent multicoreQueue overload; use with debug mode OFF only)
-# target_compile_definitions(staccato PUBLIC SERIAL_MONITOR)
-
+# target_compile_definitions(staccato PRIVATE SERIAL_MONITOR)
+# When defined, enables printf MIDI reporting via serial (prints when key is pressed)
+# target_compile_definitions(staccato PRIVATE MIDI_MONITOR)
+# When defined, enables hardware calibration mode
+# target_compile_definitions(staccato PRIVATE HARDWARE_CALIBRATION_MODE)
 pico_add_extra_outputs(staccato)
 

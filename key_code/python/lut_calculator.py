@@ -6,9 +6,11 @@ import matplotlib.pyplot as plt
 # reading = -a/(distance-b)^2 + M
 # https://www.desmos.com/calculator/n9dbpygezg
 
+# tuned based off of F3
+
 m = 1024        # max sensor reading
-a = 571047.739  # curve scaler
-b = -18.34895   # x offset
+a = 356422.826  # curve scaler
+b = -13.34152   # x offset
 max_dist = 100   # cap any distance readings that are outside of what is physically possible
 breakpoint = -a/(max_dist-b) ** 2 + m
 
