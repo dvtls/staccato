@@ -36,7 +36,7 @@ GLOBAL MULTIPLEXER DECLARATIONS
 
 void GlobalMux::init() {
     // Initialize SPI with global multiplexer
-    spi_init(spi1, 1000 * 1000); // 1Mhz
+    spi_init(spi1, 3600 * 1000); // 3.6Mhz (max at 5V)
     // Match MCP3008 settings: 0,0 mode, MSB first
     spi_set_format(spi1, 8, SPI_CPOL_0, SPI_CPHA_0, SPI_MSB_FIRST);
     gpio_set_function(PINS_GLOBAL_MUX_SPI.miso, GPIO_FUNC_SPI);
