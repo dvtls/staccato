@@ -9,7 +9,8 @@
 /* 
 WIRING CONSTANTS
 */
-inline constexpr int LOCAL_MUX_ADDRESS {4};
+inline constexpr int LOCAL_MUX_ADDRESS {3};
+inline constexpr int 
 inline constexpr std::array<int, 4> PINS_LOCAL_MUX_SELECT {{0, 1, 2, 3}};
 inline constexpr std::uint32_t LOCAL_MUX_MASK = 0xF; // first 4 bits for GPIO 0-3
 struct SpiPins {
@@ -28,7 +29,7 @@ inline constexpr int PIANO_OCTAVE_COUNT {7};
 // Time that piano object spends in ambient calibration mode for baseline normalization
 inline constexpr int AMBIENT_CALIBRATION_DURATION_MS {1000};
 // Time that piano object spends in hardware calibration mode for ratio normalization
-inline constexpr int HARDWARE_CALIBRATION_DURATION_MS {5000};
+inline constexpr int HARDWARE_CALIBRATION_DURATION_MS {60 * 1000};
 // Value that white keys are normalized to in HARDWARE_CALIBRATION
 inline constexpr int NORMALIZE_TO_WHITE {610}; 
 // Value that black keys are normalized to in HARDWARE_CALIBRATION, found by taking the distance for NORMALIZE_TO_WHITE, multiplying
@@ -41,8 +42,8 @@ constexpr Array2D<float, 7, 12> TUNING_CONSTANTS {{
   {1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00},
   {1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00},
   {1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00},
-  {1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00},
   {1.00,1.00,1.00,1.00,1.00,0.92,1.00,0.89,1.00,0.82,0.99,0.90},
+  {1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00},
   {1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00},
   {1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00}
 }};

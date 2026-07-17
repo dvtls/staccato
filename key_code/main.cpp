@@ -72,7 +72,7 @@ void serial_monitor_task(const Key& key) {
             serialDebuffCounter[l] = 0;
             char buf[64] {};
             uint32_t len = snprintf(buf, sizeof(buf), "%" PRIu64 ",%d,%.2f,%.2f,%d\n", (uint64_t)key.getlastRecordTime(), 
-                l, key.getLastProcessed(), key.getLastDistance(), key.getLastVelocityAsMIDI());
+                l, key.getLastRaw(), key.getLastDistance(), key.getLastVelocityAsMIDI());
             tud_cdc_print(buf, len);
         }
     }

@@ -82,6 +82,6 @@ target_link_libraries(staccato
 # When defined, enables printf MIDI reporting via serial (prints when key is pressed)
 # target_compile_definitions(staccato PRIVATE MIDI_MONITOR)
 # When defined, enables hardware calibration mode
-# target_compile_definitions(staccato PRIVATE HARDWARE_CALIBRATION_MODE)
+target_compile_definitions(staccato PRIVATE HARDWARE_CALIBRATION_MODE)
 pico_add_extra_outputs(staccato)
 

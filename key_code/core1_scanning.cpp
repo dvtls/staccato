@@ -35,11 +35,20 @@ void sensorReadRoutine() {
     int missedCycle {};
     absolute_time_t start = get_absolute_time();
     for (size_t g = 0; g < PIANO_OCTAVE_COUNT; g++) {
+        
+        size_t corrected_g {};
+        if (g == 1) { corrected_g = 2; }
+        else if (g == 2) {corrected_g = 3; }
+        else if (g == 3) { corrected_g = 1; }
+        else { corrected_g = g; }
+
         for (size_t l = 0; l < PIANO_OCTAVE_KEYS; l++) {
             tud_task();
             hc4067.setAddress(l);
             // busy_wait_us(SETTLE_DELAY_US);  // channel switch settle time
-            Datapoint sensorReading {mcp3008.readChannel(g), get_absolute_time(), g, l};
+            
+            // Fix wrong octave issue at the root by hard rewiring octaves
+            Datapoint sensorReading {mcp3008.readChannel(g), get_absolute_time(), corrected_g, l};
             if (!queue_try_add(&multicoreQueue, &sensorReading)) {
                 missedCycle++;
                 assert(false && "failed to add sensorReading to multicoreQueue");
