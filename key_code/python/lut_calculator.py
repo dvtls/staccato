@@ -1,3 +1,5 @@
+# calculates look-up table (LUT) for converting sensor readings to distance based on inverse square law approximation
+
 import math
 import numpy as np
 import matplotlib.pyplot as plt

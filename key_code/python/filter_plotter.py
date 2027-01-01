@@ -1,3 +1,7 @@
+# plots comparison of sensor output signals before and after EMA filtering
+# NOTE: this was an early test script that relied on editing the SERIAL_MONITOR output 
+# format in main.cpp to function properly; it may not work correctly now
+
 import serial
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation

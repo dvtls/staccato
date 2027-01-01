@@ -1,3 +1,6 @@
+# plots the pseudo-distances and pseudo-velocities calculated by the firmware from sensor data 
+# NOTE: to use, you have to enable SERIAL_MONITOR in CMakeLists.txt and ensure the PORT on line 9 matches
+
 import serial
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation

@@ -10,7 +10,7 @@
 WIRING CONSTANTS
 */
 inline constexpr int LOCAL_MUX_ADDRESS {3};
-inline constexpr int 
+inline constexpr int CF_LED {8};
 inline constexpr std::array<int, 4> PINS_LOCAL_MUX_SELECT {{0, 1, 2, 3}};
 inline constexpr std::uint32_t LOCAL_MUX_MASK = 0xF; // first 4 bits for GPIO 0-3
 struct SpiPins {
