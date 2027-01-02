@@ -1,11 +1,5 @@
 # Piano Firmware Architecture
 
-## Theory
-
-- There are multiple dimensions to how a note sounds when pressed, notably its dynamics (loudness) and articulation (execution, commonly described on a spectrum from staccato to portato).
-- Practically, the dynamics can be inferred based on the instantaneous **velocity** at the point where the hammer hits the string. Likewise, the articulation depends on the **duration** of the key press. The speed of the key release is also important, as it changes how the key decays across different frequencies.
-- These properties are communicated easily to FluidSynth via the MIDI protocol.
-
 ## Overview
 
 - The flow of data on the Pico side is as follows: raw sensor readings &rarr; processed raw data (baseline normalization, EMA) &rarr; rough distance (LUT) &rarr; processed velocity (derivative, EMA)
@@ -13,6 +7,12 @@
   - Distance and velocity are only approximate. Exact measurements are irrelevant - rather, the correct relative behavior (e.g., distinguishing between a fast and slow press) is more important.
   - The distance LUT is implemented with a compile-time array; see `lut_calculator.py`.
   - The first EMA removes the physical oscillation of the hammer, while the second EMA (velocity) removes reading jitter associated with the fast sampling time.
+
+## Theory
+
+- There are multiple dimensions to how a note sounds when pressed, notably its dynamics (loudness) and articulation (execution, commonly described on a spectrum from staccato to portato).
+- Practically, the dynamics can be inferred based on the instantaneous **velocity** at the point where the hammer hits the string. Likewise, the articulation depends on the **duration** of the key press. The speed of the key release is also important, as it changes how the key decays across different frequencies.
+- These properties are communicated easily to FluidSynth via the MIDI protocol.
 
 ## Objects
 
